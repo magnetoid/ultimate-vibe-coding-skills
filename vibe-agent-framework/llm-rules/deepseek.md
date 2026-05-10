@@ -1,7 +1,9 @@
-# DeepSeek R2 — Vibe Coding Rules & Strategies
+# DeepSeek — Vibe Coding Rules & Strategies
 
 > **Role:** The Efficient Reasoner & Algorithm Champion
-> **Best Models (2026):** DeepSeek R2, DeepSeek Coder V3
+> **Best Models (2026):** DeepSeek R2, DeepSeek V3.2, DeepSeek Coder V3
+>
+> **See also:** [../docs/universal-principles.md](../docs/universal-principles.md), [../docs/workflow-guide.md](../docs/workflow-guide.md), [../AGENTS.md](../AGENTS.md).
 
 ---
 

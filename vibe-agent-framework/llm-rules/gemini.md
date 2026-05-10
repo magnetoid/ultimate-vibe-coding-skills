@@ -1,7 +1,9 @@
 # Gemini (Google) — Vibe Coding Rules & Strategies
 
 > **Role:** The Deep Context Analyzer & Multimodal Reasoner
-> **Best Models (2026):** Gemini 2.5 Pro, Gemini 3.x
+> **Best Models (2026):** Gemini 3 Pro, Gemini 3 Flash, Gemini 2.5 Pro (still competitive)
+>
+> **See also:** [../docs/universal-principles.md](../docs/universal-principles.md), [../docs/workflow-guide.md](../docs/workflow-guide.md), [../AGENTS.md](../AGENTS.md).
 
 ---
 

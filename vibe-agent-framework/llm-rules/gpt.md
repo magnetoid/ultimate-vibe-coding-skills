@@ -1,7 +1,9 @@
-# GPT-4o / o3 (OpenAI) — Vibe Coding Rules & Strategies
+# GPT (OpenAI) — Vibe Coding Rules & Strategies
 
 > **Role:** The Versatile Prototyper & Creative Engine
-> **Best Models (2026):** GPT-4o (speed/UI), o3 (deep reasoning/debugging)
+> **Best Models (2026):** GPT-5 (versatile generalist), o4-class reasoning models (deep reasoning / debugging), GPT-4o (still competitive for fast UI work)
+>
+> **See also:** [../docs/universal-principles.md](../docs/universal-principles.md), [../docs/workflow-guide.md](../docs/workflow-guide.md), [../AGENTS.md](../AGENTS.md).
 
 ---
 

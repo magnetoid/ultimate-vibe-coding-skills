@@ -1,6 +1,8 @@
 # Python — Vibe Coding Rules (2026)
 
 > Apply these rules whenever asking any AI to generate, review, or modify Python code.
+>
+> **See also:** [../docs/universal-principles.md](../docs/universal-principles.md) (the 9 pillars), [../docs/workflow-guide.md](../docs/workflow-guide.md) (the loop), [../AGENTS.md](../AGENTS.md) (the protocols).
 
 ---
 

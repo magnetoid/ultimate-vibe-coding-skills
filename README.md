@@ -88,3 +88,41 @@ DeepSeek models (e.g., DeepSeek Coder, R1) offer exceptional algorithmic coding 
 3.  **Implementation:** Build the core logic and UI iteratively with **Claude**.
 4.  **Algorithmic Optimization:** Refine heavy backend logic or math with **DeepSeek**.
 5.  **Review:** Use your own **human expertise** to audit, test, and commit the code.
+
+---
+
+## What's Inside This Repo
+
+A drop-in toolkit lives under [`vibe-agent-framework/`](vibe-agent-framework/) — copy
+it into any project to instantly configure any AI coding agent with battle-tested
+2026 best practice.
+
+| Path | What it is | When to read it |
+| --- | --- | --- |
+| [vibe-agent-framework/AGENTS.md](vibe-agent-framework/AGENTS.md) | The universal agent contract (open standard) | First file any agent loads |
+| [vibe-agent-framework/docs/universal-principles.md](vibe-agent-framework/docs/universal-principles.md) | The 9 pillars of vibe coding | Before starting *any* feature |
+| [vibe-agent-framework/docs/workflow-guide.md](vibe-agent-framework/docs/workflow-guide.md) | The 6-phase loop (Plan → Load → Generate → Verify → Save → Handoff) | Reference during every session |
+| [vibe-agent-framework/docs/spec-template.md](vibe-agent-framework/docs/spec-template.md) | Architecture-first planning template | Phase 1 of every feature |
+| [vibe-agent-framework/docs/context-template.md](vibe-agent-framework/docs/context-template.md) | Session handoff template | Phase 6 of every session |
+| [vibe-agent-framework/llm-rules/](vibe-agent-framework/llm-rules/) | 8 LLM-specific rulesets (Claude, GPT, Gemini, DeepSeek, Grok, Copilot, Mistral, Llama) | When picking the right model |
+| [vibe-agent-framework/language-rules/](vibe-agent-framework/language-rules/) | 10 language rulesets (Python, TS, JS, Rust, Go, Java, C#, SQL, PHP, Bash) | When generating code in that language |
+| [vibe-agent-framework/.cursorrules](vibe-agent-framework/.cursorrules), [.windsurfrules](vibe-agent-framework/.windsurfrules), [.traerules](vibe-agent-framework/.traerules) | IDE-specific configs derived from `AGENTS.md` | Drop into the IDE's expected location |
+
+If you're using **Claude Code** in this repo itself, see [CLAUDE.md](CLAUDE.md) for
+how to navigate. The framework folder is the deliverable; the root README is the
+philosophy doc.
+
+## Quickstart
+
+```bash
+# 1. Copy the framework into your project
+cp -r vibe-agent-framework/* /path/to/your/project/
+
+# 2. Open your editor and tell the agent:
+#    "Read AGENTS.md, then docs/workflow-guide.md, then the rule file for the
+#     language we're working in. Confirm when ready."
+
+# 3. Fill out docs/spec-template.md.
+
+# 4. Run the 6-phase loop. Commit each verified chunk.
+```

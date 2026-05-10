@@ -1,7 +1,9 @@
 # Claude (Anthropic) — Vibe Coding Rules & Strategies
 
 > **Role:** The Architect & Refactor Master
-> **Best Models (2026):** Claude Sonnet 4.x, Claude Opus 4
+> **Best Models (2026):** Claude Opus 4.7, Claude Sonnet 4.6, Claude Haiku 4.5
+>
+> **See also:** [../docs/universal-principles.md](../docs/universal-principles.md), [../docs/workflow-guide.md](../docs/workflow-guide.md), [../AGENTS.md](../AGENTS.md).
 
 ---
 

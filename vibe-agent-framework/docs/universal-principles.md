@@ -2,6 +2,11 @@
 
 > These principles apply to **every** AI coding agent, every model, and every programming language.
 > This is the foundation layer of the Vibe Agent Framework.
+>
+> **Companion files:** [workflow-guide.md](workflow-guide.md) (the loop these pillars feed),
+> [spec-template.md](spec-template.md) (Pillar 1 in template form),
+> [context-template.md](context-template.md) (Pillar 2 in template form),
+> [../AGENTS.md](../AGENTS.md) (the protocols agents must follow).
 
 ---
 
@@ -124,6 +129,52 @@ AI is only as smart as the exact context it holds. Poor context = poor output.
 - **Verify Library Methods.** AI frequently invents method names or parameters for libraries it doesn't fully know. Cross-reference against the official documentation.
 - **Avoid AI Gaslighting.** AI models can confidently defend incorrect code. If the code isn't running, don't argue — provide the error trace and ask the AI to debug its *previous* output, not defend it.
 - **Use a Second Model for Critique.** Feed the output of one model into a second model (or a different session) to perform a code review. "AI-on-AI" review catches many subtle errors.
+
+---
+
+## 🚨 Pillar 9: Anti-Pattern Awareness
+
+These four failure modes account for the majority of bad vibe-coding sessions in 2026. Each one has a clear signal, a clear cause, and a clear fix. Train yourself to spot them in real time.
+
+### A. Context Bleed
+
+**Signal:** The agent suddenly starts using patterns from a *previous* feature in the current one — wrong file paths, stale variable names, references to a function you renamed two prompts ago.
+
+**Why it happens:** Long sessions accumulate context from earlier turns. The agent doesn't know that "feature B" is unrelated to "feature A," so it reuses A's mental model.
+
+**The fix:** End the session at every feature boundary. Save the relevant outcome to `context-template.md`. Open a fresh session for the next feature. Pillar 2 in action.
+
+### B. Checkpoint Skipping
+
+**Signal:** "It works on my machine" three commits ago, but you don't know which commit broke it.
+
+**Why it happens:** You generated several chunks in a row without verifying any of them. Chunk 4 is built on chunk 3 which was built on a hallucinated method in chunk 2.
+
+**The fix:** Pillar 4 + the Checkpoint Protocol in [../AGENTS.md](../AGENTS.md). Verify before generating the next chunk, every time. Commit verified chunks immediately so rollback is one command.
+
+### C. Broad Prompts
+
+**Signal:** "Build the authentication system." 800 lines come back. You skim it. You don't really know what's in there.
+
+**Why it happens:** You skipped Pillar 3 (atomic chunking) because the spec felt small or you were impatient.
+
+**The fix:** Re-decompose. Schema → registration → login → session → password reset → tests. Each is one prompt, one verification, one commit.
+
+### D. AI Gaslighting
+
+**Signal:** The error trace says one thing. The agent insists the code is correct and offers a confident "fix" that changes a different line. You apply it. New error. Repeat.
+
+**Why it happens:** Some models will defend their previous output rather than read a new error trace as authoritative ground truth.
+
+**The fix:** Treat your runtime as the only source of truth. Paste the *exact* error trace and say: *"The runtime says X. Your previous code is wrong. Find the cause in the trace and fix that line."* If it loops twice, switch models — fresh session, different LLM, same trace.
+
+### E. Hallucinated Dependencies
+
+**Signal:** `import { foo } from 'some-library'` — and `some-library` either doesn't exist, doesn't export `foo`, or is unmaintained with open CVEs.
+
+**Why it happens:** The model interpolates a plausible-sounding library or method from training data that's incomplete, deprecated, or fabricated.
+
+**The fix:** Pillar 8 + a verification step: before any new dependency lands, check that it (1) exists on the registry, (2) has a recent release, (3) has no critical CVEs, (4) actually exports the symbols the code uses. For methods on existing libraries, grep the project's `node_modules` / `site-packages` or read the library's published types.
 
 ---
 
